@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#06081e" />
+  <title>For Sidra · A Birthday Among the Stars</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;1,9..144,300;1,9..144,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Caveat:wght@400;600&display=swap" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Atmospheric layers -->
+  <canvas id="starfield" aria-hidden="true"></canvas>
+
+  <!-- Moon — rendered to the real lunar phase, live (see script.js) -->
+  <div id="moon" aria-hidden="true">
+    <div class="moon-face moon-dark"></div>
+    <div class="moon-face moon-lit"></div>
+  </div>
+  <p id="moon-caption" class="moon-caption" aria-hidden="true"></p>
+  <svg class="moon-defs" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <clipPath id="moonClip" clipPathUnits="objectBoundingBox">
+        <path id="moonClipPath" d="M0.5,0 A0.5,0.5 0 0 1 0.5,1 A0.09,0.5 0 0 0 0.5,0 Z" />
+      </clipPath>
+    </defs>
+  </svg>
+
+  <div id="shooting-stars" aria-hidden="true"></div>
+  <div id="sparkles" aria-hidden="true"></div>
+  <div id="starburst" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="vignette" aria-hidden="true"></div>
+
+  <!-- Intro veil -->
+  <section id="intro" class="overlay">
+    <div class="intro-grid">
+      <span class="intro-mark">N° 06 · MMXXVI</span>
+      <span class="intro-rule" aria-hidden="true"></span>
+
+      <p class="intro-eyebrow">a private observation, made by hand</p>
+
+      <h1 class="intro-title">
+        <span class="t-for">for</span>
+        <span class="t-name name">Sidra</span>
+      </h1>
+
+      <p class="intro-date">
+        <span>on the night of</span>
+        <em>the twenty-third of june</em>
+        <span>two thousand twenty-six</span>
+      </p>
+
+      <button id="enter-btn" class="soft-btn">
+        <span class="btn-label">open the sky</span>
+        <span class="btn-arrow" aria-hidden="true">→</span>
+      </button>
+
+      <p class="intro-hint">— audio recommended —</p>
+    </div>
+  </section>
+
+  <!-- Editorial counter (top-left placard) -->
+  <aside id="counter" class="counter hidden" aria-label="how long we have been together, counting live">
+    <span class="counter-label">an interval of tenderness</span>
+    <span class="counter-sub">for him · tbilisi</span>
+    <span id="counter-his" class="counter-value ledger" aria-hidden="true">—</span>
+    <span class="counter-sub">for her · batna</span>
+    <span id="counter-her" class="counter-value ledger" aria-hidden="true">—</span>
+
+    <span class="counter-div" aria-hidden="true"></span>
+    <span class="counter-label">where we each are, now</span>
+    <div class="cities">
+      <div class="city city-her">
+        <span class="city-name">her · batna</span>
+        <span class="city-time" id="time-batna">—</span>
+      </div>
+      <div class="city">
+        <span class="city-name">his · tbilisi</span>
+        <span class="city-time" id="time-tbilisi">—</span>
+      </div>
+      <span class="city-gap" id="city-gap"></span>
+    </div>
+  </aside>
+
+  <!-- Sound toggle -->
+  <button id="sound-toggle" class="sound-toggle hidden" aria-label="Toggle sound" aria-pressed="false">
+    <span class="sound-dot" aria-hidden="true"></span>
+    <span class="sound-on">sound · on</span>
+    <span class="sound-off">sound · off</span>
+  </button>
+
+  <!-- Main scene -->
+  <main id="scene" class="scene hidden">
+    <div class="cake-stage">
+      <div class="stage-rule" aria-hidden="true"></div>
+      <span class="stage-marker" aria-hidden="true">plate i.</span>
+
+      <div class="cake" id="cake">
+        <div class="cake-topper" aria-hidden="true">✦</div>
+
+        <div class="candles" id="candles">
+          <div class="candle" data-i="0"><div class="wick"></div><div class="flame"></div></div>
+          <div class="candle" data-i="1"><div class="wick"></div><div class="flame"></div></div>
+          <div class="candle" data-i="2"><div class="wick"></div><div class="flame"></div></div>
+          <div class="candle" data-i="3"><div class="wick"></div><div class="flame"></div></div>
+          <div class="candle" data-i="4"><div class="wick"></div><div class="flame"></div></div>
+        </div>
+
+        <div class="tier tier-top">
+          <span class="band" aria-hidden="true"></span>
+          <span class="drip drip-1"></span>
+          <span class="drip drip-2"></span>
+          <span class="drip drip-3"></span>
+        </div>
+        <div class="tier tier-mid">
+          <span class="band" aria-hidden="true"></span>
+          <span class="drip drip-1"></span>
+          <span class="drip drip-2"></span>
+          <span class="drip drip-3"></span>
+          <span class="drip drip-4"></span>
+        </div>
+        <div class="tier tier-bot">
+          <span class="band" aria-hidden="true"></span>
+          <span class="drip drip-1"></span>
+          <span class="drip drip-2"></span>
+          <span class="drip drip-3"></span>
+          <span class="drip drip-4"></span>
+          <span class="drip drip-5"></span>
+        </div>
+        <div class="cake-plate"></div>
+      </div>
+
+      <p id="prompt" class="prompt"></p>
+    </div>
+  </main>
+
+  <!-- Finale: typewriter letter -->
+  <section id="letter-stage" class="letter-stage hidden">
+    <div class="letter-scroll-inner">
+    <article class="letter">
+      <span class="letter-eyebrow">a letter, in lieu of presence</span>
+      <span class="letter-rule" aria-hidden="true"></span>
+      <h2 class="letter-heading">
+        <span class="lh-for">happy birthday,</span>
+        <span class="lh-name name">Sidra</span>
+      </h2>
+      <pre id="letter-body" class="letter-body"></pre>
+      <span id="letter-caret" class="letter-caret"></span>
+      <span class="letter-sign">— sent from across the world, written in stars</span>
+    </article>
+    <button id="replay-btn" class="soft-btn small hidden">
+      <span class="btn-label">replay the night</span>
+      <span class="btn-arrow" aria-hidden="true">↻</span>
+    </button>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
